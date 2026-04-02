@@ -29,6 +29,7 @@ public class TagExtractor extends JFrame {
     File selectedFile;
     Path filePath;
     String fileContent;
+    String pathName;
     ArrayList<String> words = new ArrayList<>();
     Map<String, Integer> wordFrequency = new TreeMap<>();
     Set<String> wordsInChosenFile = new TreeSet<>();
@@ -77,6 +78,7 @@ public class TagExtractor extends JFrame {
             try {
                 writeExtractedTagsToFile();
             } catch (IOException e) {
+                System.out.println("Couldn't save file to directory.");
                 throw new RuntimeException(e);
             }
         });
@@ -182,9 +184,8 @@ public class TagExtractor extends JFrame {
     }
 
     public void writeExtractedTagsToFile() throws IOException {
-        String pathName = "tagsExtractedFrom_'" + selectedFile.getName() + "'_.txt";
+        pathName = "tagsExtractedFrom_'" + selectedFile.getName() + "'_.txt";
         File extractedTagsFile = new File(pathName);
-
         int updatableIntForNamingFile = 1;
 
         while (extractedTagsFile.exists()) {
@@ -198,5 +199,8 @@ public class TagExtractor extends JFrame {
                 printWriter.write(entry.getKey() + " = " + entry.getValue() + "\n");
             }
         }
+
+        saveBtn.setEnabled(false);
+        JOptionPane.showMessageDialog(null, "Saved to file named:\n" + pathName +  "!");
     }
 }
